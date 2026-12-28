@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>GyroidVault</Name>
-  <Version>v2.2.0</Version>
+  <Version>v2.6.1</Version>
   <Repository>ghcr.io/teecodedev/gyroidvault:latest</Repository>
   <Registry>https://ghcr.io/teecodedev/gyroidvault</Registry>
   <Network>bridge</Network>
@@ -21,7 +21,7 @@
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
-  <Date>2026-09-27</Date>
+  <Date>2026-12-28</Date>
   <Screenshot>https://raw.githubusercontent.com/TeeCodeDev/GyroidVault/main/screenshots/library-grid.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/TeeCodeDev/GyroidVault/main/screenshots/studio-model-detail.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/TeeCodeDev/GyroidVault/main/screenshots/studio-pawn.png</Screenshot>
@@ -29,6 +29,67 @@
   <DonateText>If you like GyroidVault, buy me a coffee!</DonateText>
   <DonateLink>https://ko-fi.com/D1D51ZGUNL</DonateLink>
   <Changes>
+### v2.6.1 (2026-12-28)
+# GyroidVault v2.6.1 — Release Notes
+
+> **Tag:** `v2.6.1`  
+> **Docker Image:** `ghcr.io/teecodedev/gyroidvault:v2.6.1` (and `:latest`)  
+> **Live Website:** [gyroidvault.com](https://gyroidvault.com)
+
+GyroidVault v2.6.1 is a hotfix and performance update following v2.6.0. It brings worker-based G-code toolpath and STL preview caching with filament/line-type coloring, fixes button actions for filenames containing apostrophes, and improves footer wrapping on mobile screens.
+
+Thank you to **[@zampierilucas](https://github.com/zampierilucas)** for contributing all three pull requests in this release!
+
+---
+
+## 🌟 Highlights & What's New
+
+### 🎨 1. G-Code Previews by Filament & Line Type + Preview Worker Cache ([PR #104](https://github.com/TeeCodeDev/GyroidVault/pull/104))
+- **Filament & Line-Type Coloring:** Multi-color `.gcode` plates now render with per-filament and per-line-type colors instead of a single flat color, complete with an interactive legend to toggle supports, prime towers, and other feature types.
+- **Fast Worker Caching:** Large `.gcode` and `.stl` files are processed into compact toolpaths/meshes in a server worker and cached, dramatically reducing download sizes, memory usage, and layer-slider latency (works for files inside `.zip` archives too).
+- Removed `gcode-preview.js` with zero new dependencies.
+
+### 🔤 2. Fix Buttons for Names with an Apostrophe ([PR #106](https://github.com/TeeCodeDev/GyroidVault/pull/106))
+- Files and folders containing apostrophes (e.g. `Bob's box`) no longer break inline `onclick` handlers across model detail actions, photo/video previews, and Folder Explorer controls via `UI.jsString(...)` escaping.
+
+### 📱 3. Mobile Footer Wrapping ([PR #105](https://github.com/TeeCodeDev/GyroidVault/pull/105))
+- Footer links now wrap cleanly onto a second line on narrow phone viewports (`flex-wrap: wrap`), preventing horizontal page overflow.
+
+### 🧪 4. Verification
+- All **56** checks in `npm test` (`tests/release-check.js`), `tests/gcode-toolpath.js`, and `npm run lint` pass with 0 errors.
+
+---
+
+## 🐳 Docker Deployment
+
+### Docker Compose
+```yaml
+services:
+  gyroidvault:
+    image: ghcr.io/teecodedev/gyroidvault:v2.6.1
+    container_name: gyroidvault
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/models
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+```
+
+### Docker Run
+```bash
+docker run -d \
+  --name gyroidvault \
+  -p 3000:3000 \
+  -v $(pwd)/data:/app/data \
+  -v /path/to/your/models:/models \
+  ghcr.io/teecodedev/gyroidvault:v2.6.1
+```
+
+
 ### v2.2.0 (2026-09-27)
 - **Quick Format Filter Pills &amp; Clickable Badges:** Added instant format filter pills (All, STL, 3MF, STEP, G-Code, OBJ) to the library toolbar, clickable format badges on model cards, and a live library model/storage summary counter.
 - **Bulk Category Assignment:** Added a Category action button to the floating multi-select bar in both All Models and Folder Explorer (Browse) to assign or clear categories across multiple selected items at once.
