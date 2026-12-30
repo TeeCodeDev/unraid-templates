@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>KeptBox</Name>
+  <Version>v0.10.8</Version>
+  <Repository>ghcr.io/keptbox/keptbox:latest</Repository>
+  <Registry>https://ghcr.io/keptbox/keptbox</Registry>
+  <Network>bridge</Network>
+  <MyPort>8080</MyPort>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/keptbox/keptbox/issues</Support>
+  <Project>https://github.com/keptbox/keptbox</Project>
+  <Overview>KeptBox is a lightweight, self-hosted private cloud for files, photos, music, and automatic phone backup. Written as a single Go server (~60 MB memory at rest), it stores all your files as ordinary files in regular folders on disk with no vendor lock-in, paired with native apps for Web, Android, Windows, macOS, and Linux.&#xD;
+&#xD;
+[b]Key Features:[/b]&#xD;
+- [b]Plain Files on Disk:[/b] Your files live in [inline]/data/files/&lt;username&gt;/[/inline] as normal files and folders. Files added via SMB or rsync appear within seconds.&#xD;
+- [b]Photos &amp; Videos:[/b] Date timeline, on-server face recognition (OpenCV), photo map, albums, memories, motion photos, and OCR text search inside images.&#xD;
+- [b]Phone &amp; Desktop Backup:[/b] Background camera and folder backup from Android, plus two-way sync or backup clients for Windows, macOS, and Linux (plus WebDAV).&#xD;
+- [b]Music Player:[/b] Browse songs by album, artist, or folder with cover art, queues, sleep timer, and offline playback on mobile.&#xD;
+- [b]Undo &amp; Rewind:[/b] Trash, automatic file versioning, and Rewind to restore an entire folder to how it looked on an earlier date.&#xD;
+- [b]Privacy &amp; Security:[/b] Passkeys (WebAuthn), 2FA, app passwords, password/expiry-protected share links, and a zero-knowledge encrypted Vault.&#xD;
+- [b]All-in-One Container:[/b] Includes SQLite (default) and bundled PostgreSQL 17, plus ffmpeg, poppler, and OpenCV for video/PDF thumbnails and face detection.&#xD;
+&#xD;
+[b]Initial Setup:[/b]&#xD;
+1. Open the WebUI at [inline]http://[IP]:[PORT:8080]/[/inline] to create the administrator account and configure face detection.&#xD;
+2. [b]Permissions:[/b] KeptBox never runs as root. On a new empty data folder it automatically sets ownership to [inline]KEPT_UID:KEPT_GID[/inline] (defaults to [inline]99:100[/inline] for Unraid [inline]nobody:users[/inline]). If pointing to an existing non-empty folder owned by root, fix ownership first with [inline]chown -R 99:100 /path/to/data[/inline].&#xD;
+3. [b]Reverse Proxy &amp; HTTPS:[/b] For Passkeys and remote/mobile access, serve KeptBox behind an HTTPS reverse proxy (Nginx Proxy Manager, SWAG, Traefik, Caddy, Cloudflare Tunnel, or Tailscale) and set [b]KEPT_TRUST_PROXY=true[/b] and [b]KEPT_PUBLIC_URL[/b].&#xD;
+&#xD;
+[b]Credits &amp; Support:[/b]&#xD;
+- KeptBox is open-source software ([url=https://github.com/keptbox/keptbox]GitHub[/url] | [url=https://keptbox.github.io/keptbox/]Documentation[/url]). Support the developer on [url=https://buymeacoffee.com/keptbox]Buy Me a Coffee[/url].&#xD;
+- The donation link below specifically supports the maintenance of this Unraid template repository.</Overview>
+  <Category>Cloud: Backup: MediaApp:Photos MediaApp:Music</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/TeeCodeDev/unraid-templates/main/templates/KeptBox.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/keptbox/keptbox/main/README.md</ReadMe>
+  <ExtraSearchTerms>keptbox cloud files photos backup sync nextcloud immich owncloud webdav music vault rewind phone</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Icon>https://raw.githubusercontent.com/keptbox/keptbox/main/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png</Icon>
+  <ExtraParams>--stop-timeout 60</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Date>2026-12-29</Date>
+  <Screenshot>https://raw.githubusercontent.com/keptbox/keptbox/main/docs/assets/hero.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/keptbox/keptbox/main/docs/assets/photos.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/keptbox/keptbox/main/docs/assets/my-files-dark.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/keptbox/keptbox/main/docs/assets/vault.jpg</Screenshot>
+  <DonateText>Support the Unraid template maintainer (TeeCodeDev)</DonateText>
+  <DonateLink>https://ko-fi.com/D1D51ZGUNL</DonateLink>
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="The host port for the KeptBox web interface, WebDAV, and mobile/desktop apps (internal port is 8080)." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data Directory" Target="/data" Default="/mnt/user/appdata/keptbox" Mode="rw" Description="Persistent storage for the KeptBox database (.kept/), user files (files/&lt;username&gt;/), versions, and thumbnails. You can point this to a dedicated share such as /mnt/user/keptbox." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Timezone" Target="TZ" Default="Europe/Amsterdam" Mode="" Description="Timezone for timestamps, daily backups, and photo memories (e.g. Europe/Amsterdam, America/New_York, UTC)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Trust Reverse Proxy" Target="KEPT_TRUST_PROXY" Default="false" Mode="" Description="Set to 'true' when running behind an HTTPS reverse proxy (Nginx Proxy Manager, SWAG, Traefik, Caddy, Tailscale, Cloudflare Tunnel) to trust X-Forwarded-* headers." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Public URL" Target="KEPT_PUBLIC_URL" Default="" Mode="" Description="Optional public HTTPS URL (e.g. https://kept.example.com). Required for Passkeys (WebAuthn) and secure cookies behind a reverse proxy." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="User ID (KEPT_UID)" Target="KEPT_UID" Default="99" Mode="" Description="User ID KeptBox runs as on a newly created /data folder (99 = Unraid 'nobody'). Never runs as root." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Group ID (KEPT_GID)" Target="KEPT_GID" Default="100" Mode="" Description="Group ID KeptBox runs as on a newly created /data folder (100 = Unraid 'users')." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Ask Disk During Setup" Target="KEPT_ASK_DISK" Default="false" Mode="" Description="Set to 'true' to prompt for a target disk during first-time setup (only useful if you mount additional host disks under /mnt or /media)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="External Change Scan Interval" Target="KEPT_SCAN_INTERVAL" Default="auto" Mode="" Description="How often to scan for changes made outside KeptBox. 'auto' scans once a day (and every 15m for unwatched shares), or specify a duration like '12h' ('0' disables)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Preview Workers" Target="KEPT_PREVIEW_WORKERS" Default="" Mode="" Description="Optional number of concurrent thumbnail and archive jobs. Leave empty for automatic CPU/memory-based scaling." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="File Version Retention (Days)" Target="KEPT_VERSION_DAYS" Default="90" Mode="" Description="Number of days to keep old file versions (the 3 newest versions per file are always kept; '0' keeps forever)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trash Retention (Days)" Target="KEPT_TRASH_DAYS" Default="30" Mode="" Description="Number of days before deleted items in the trash are permanently removed ('0' keeps forever)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Face Detection" Target="KEPT_FACES" Default="on" Mode="" Description="Enable ('on') or disable ('off') on-server photo face recognition using Python and OpenCV." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Video &amp; PDF Thumbnails" Target="KEPT_FRAMES" Default="on" Mode="" Description="Enable ('on') or disable ('off') thumbnail generation for videos (ffmpeg) and PDFs (poppler)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="External PostgreSQL URL" Target="KEPT_DATABASE" Default="" Mode="" Description="Optional external PostgreSQL connection string (e.g. postgres://kept:password@postgres:5432/kept?sslmode=disable). Leave empty to use built-in SQLite or KeptBox-managed PostgreSQL." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Log Level" Target="KEPT_LOG_LEVEL" Default="info" Mode="" Description="Server logging verbosity: debug, info, warn, or error." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
